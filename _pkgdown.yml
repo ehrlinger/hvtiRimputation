@@ -61,6 +61,7 @@ reference:
   - hvti_imputation_multi
   - imputation-accessors
   - imputation_indicators
+  - imputation_chain
   - summary.hvti_imputation
   - summary.hvti_imputation_multi
 

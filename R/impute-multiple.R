@@ -412,6 +412,7 @@ impute_multiple <- function(data, vars, m, cc_vars = names(data),
     matrix = record,
     complete_case_pass = cc_pre,
     analysis_pass = cc_post,
+    chain = list(mean = mice_fit$chainMean, var = mice_fit$chainVar),
     provenance = c(
       provenance_record(
         method = method_vec[vars], seed = seed, rng_kind = rng_kind

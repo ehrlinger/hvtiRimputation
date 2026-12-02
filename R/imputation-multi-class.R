@@ -41,6 +41,8 @@
 #'   \item{`matrix`}{the logical record, via [imputed_matrix()]}
 #'   \item{`complete_case_pass`}{row-level, read from the input}
 #'   \item{`analysis_pass`}{row-level, after imputing}
+#'   \item{`chain`}{mice's `chainMean` and `chainVar` arrays (variable x
+#'     iteration x imputation), via [imputation_chain()]}
 #'   \item{`provenance`}{the seven fields every hvtiR package records
 #'     (`package`, `version`, `sha`, `method`, `seed`, `rng_kind`, `time`;
 #'     see [hvti_imputation]), with `method` named by imputed variable and
@@ -53,13 +55,14 @@
 NULL
 
 new_hvti_imputation_multi <- function(data_long, matrix, complete_case_pass,
-                                      analysis_pass, provenance) {
+                                      analysis_pass, chain, provenance) {
   structure(
     list(
       data_long = data_long,
       matrix = matrix,
       complete_case_pass = complete_case_pass,
       analysis_pass = analysis_pass,
+      chain = chain,
       provenance = provenance
     ),
     class = "hvti_imputation_multi"
