@@ -318,8 +318,11 @@ impute_multiple <- function(data, vars, m, cc_vars = names(data),
   # say) makes mice return an arbitrary continuous draw, and as.logical()
   # maps every nonzero value to TRUE regardless of what it actually was --
   # silently turning a bad method choice into a record that claims success.
+  # The check reads the raw draws in `mice_fit$imp`, not the completed
+  # column: from mice 3.20.0, complete() itself coerces a logical column
+  # back to logical, so a continuous draw arrives already mapped to TRUE.
   for (v in vars[is_logical_col]) {
-    raw <- completed[[v]]
+    raw <- unlist(mice_fit$imp[[v]], use.names = FALSE)
     if (!is.logical(raw)) {
       bad <- !is.na(raw) & !(raw %in% c(0, 1))
       if (any(bad)) {
@@ -333,7 +336,9 @@ impute_multiple <- function(data, vars, m, cc_vars = names(data),
           call. = FALSE
         )
       }
-      completed[[v]] <- as.logical(raw)
+    }
+    if (!is.logical(completed[[v]])) {
+      completed[[v]] <- as.logical(completed[[v]])
     }
   }
 
