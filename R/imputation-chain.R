@@ -27,6 +27,11 @@ imputation_chain <- function(x) {
     abort("`x` must be an hvti_imputation_multi from impute_multiple(), not a ",
           class(x)[[1L]], ".", class = "invalid_input")
   }
+  if (is.null(x$chain)) {
+    abort("`x` has no convergence chain: it was made before hvtiRimputation ",
+          "0.1.6. Re-run impute_multiple() to keep one.",
+          class = "invalid_input")
+  }
   mean_arr <- x$chain$mean
   sd_arr <- sqrt(x$chain$var)
   grid <- expand.grid(

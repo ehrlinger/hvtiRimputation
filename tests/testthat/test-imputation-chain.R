@@ -63,3 +63,12 @@ test_that("a variable in vars with nothing to fill contributes no rows", {
   expect_identical(unique(ch$variable), "a")
   expect_equal(nrow(ch), 2L * 2L)
 })
+
+test_that("an object made before the chain was kept is refused by name", {
+  d <- data.frame(a = c(NA, 1:29), t = stats::rexp(30))
+  x <- impute_multiple(d, vars = "a", m = 2, predictors = "t", seed = 4,
+                       maxit = 2)
+  x$chain <- NULL
+  expect_error(imputation_chain(x), class = "hvtiRimputation_invalid_input",
+               regexp = "0.1.6")
+})
