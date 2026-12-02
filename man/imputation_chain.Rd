@@ -12,7 +12,9 @@ imputation_chain(x)
 \value{
 A data frame with columns \code{variable}, \code{iteration}, \code{imputation},
 \code{mean} and \code{sd}, one row per imputed variable, iteration and
-imputation. A variable in \code{vars} with nothing to fill has no rows.
+imputation. A variable in \code{vars} with nothing to fill has no rows. \code{sd}
+is \code{NA} when a variable had exactly one value to fill, since the
+variance of one value is undefined.
 }
 \description{
 The mean and standard deviation of each imputed variable's filled values
@@ -21,4 +23,13 @@ against \code{iteration}, one line per \code{imputation}, the streams should mix
 show no trend; if they have not settled, raise \code{maxit}. This is the
 convergence diagnostic for chained equations (van Buuren and
 Groothuis-Oudshoorn 2011, doi:10.18637/jss.v045.i03).
+}
+\details{
+The rows are \code{mice}'s \code{chainMean} and \code{chainVar} from the \code{mids} object.
+The SAS side has no equivalent: \code{mult_imput} ran \verb{PROC MI}, which keeps no
+chain.
+
+For a factor (or other non-numeric) variable, \code{mice} computes these
+statistics on the integer codes of the filled values, so the trace shows
+mixing, not the mean of a level.
 }

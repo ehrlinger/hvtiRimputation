@@ -7,10 +7,20 @@
 #' convergence diagnostic for chained equations (van Buuren and
 #' Groothuis-Oudshoorn 2011, doi:10.18637/jss.v045.i03).
 #'
+#' The rows are `mice`'s `chainMean` and `chainVar` from the `mids` object.
+#' The SAS side has no equivalent: `mult_imput` ran `PROC MI`, which keeps no
+#' chain.
+#'
+#' For a factor (or other non-numeric) variable, `mice` computes these
+#' statistics on the integer codes of the filled values, so the trace shows
+#' mixing, not the mean of a level.
+#'
 #' @param x An `hvti_imputation_multi` from [impute_multiple()].
 #' @return A data frame with columns `variable`, `iteration`, `imputation`,
 #'   `mean` and `sd`, one row per imputed variable, iteration and
-#'   imputation. A variable in `vars` with nothing to fill has no rows.
+#'   imputation. A variable in `vars` with nothing to fill has no rows. `sd`
+#'   is `NA` when a variable had exactly one value to fill, since the
+#'   variance of one value is undefined.
 #' @export
 imputation_chain <- function(x) {
   if (!inherits(x, "hvti_imputation_multi")) {
