@@ -49,6 +49,8 @@ input this function accepts.
 \item{\code{matrix}}{the logical record, via \code{\link[=imputed_matrix]{imputed_matrix()}}}
 \item{\code{complete_case_pass}}{row-level, read from the input}
 \item{\code{analysis_pass}}{row-level, after imputing}
+\item{\code{chain}}{mice's \code{chainMean} and \code{chainVar} arrays (variable x
+iteration x imputation), via \code{\link[=imputation_chain]{imputation_chain()}}}
 \item{\code{provenance}}{the seven fields every hvtiR package records
 (\code{package}, \code{version}, \code{sha}, \code{method}, \code{seed}, \code{rng_kind}, \code{time};
 see \link{hvti_imputation}), with \code{method} named by imputed variable and
