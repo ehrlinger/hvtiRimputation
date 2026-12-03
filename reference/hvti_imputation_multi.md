@@ -59,6 +59,12 @@ a "yes" for any input this function accepts.
 
   row-level, after imputing
 
+- `chain`:
+
+  mice's `chainMean` and `chainVar` arrays (variable x iteration x
+  imputation), via
+  [`imputation_chain()`](https://ehrlinger.github.io/hvtiRimputation/reference/imputation_chain.md)
+
 - `provenance`:
 
   the seven fields every hvtiR package records (`package`, `version`,

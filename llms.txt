@@ -284,6 +284,8 @@ a view of it.
   : Read an imputation record
 - [`imputation_indicators()`](https://ehrlinger.github.io/hvtiRimputation/reference/imputation_indicators.md)
   : Missingness indicators, generated from the record
+- [`imputation_chain()`](https://ehrlinger.github.io/hvtiRimputation/reference/imputation_chain.md)
+  : The convergence chain of a multiple imputation
 - [`summary(`*`<hvti_imputation>`*`)`](https://ehrlinger.github.io/hvtiRimputation/reference/summary.hvti_imputation.md)
   : Summarise what was imputed
 - [`summary(`*`<hvti_imputation_multi>`*`)`](https://ehrlinger.github.io/hvtiRimputation/reference/summary.hvti_imputation_multi.md)

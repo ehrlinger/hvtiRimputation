@@ -257,31 +257,31 @@ imputed_data(out, imputation = 1)
 #> 2   55   b FALSE    0
 #> 3   63   b FALSE    1
 #> 4   65   b  TRUE    0
-#> 5   63   b FALSE    0
-#> 6   59   a  TRUE    1
+#> 5   63   b  TRUE    0
+#> 6   59   b  TRUE    1
 #> 7   72   c FALSE    1
 #> 8   59   b FALSE    1
 #> 9   76   a  TRUE    0
 #> 10  59   b FALSE    0
-#> 11  70   a  TRUE    1
+#> 11  70   c  TRUE    1
 #> 12  78   b FALSE    0
 #> 13  49   b  TRUE    0
-#> 14  58   b FALSE    1
-#> 15  63   a  TRUE    0
+#> 14  59   b FALSE    1
+#> 15  46   b  TRUE    0
 #> 16  65   a FALSE    0
-#> 17  78   a FALSE    0
+#> 17  71   a FALSE    0
 #> 18  39   c  TRUE    1
 #> 19  40   a  TRUE    1
 #> 20  71   b  TRUE    0
 #> 21  58   a FALSE    1
 #> 22  46   a  TRUE    1
 #> 23  59   a FALSE    1
-#> 24  70   b FALSE    0
+#> 24  70   c FALSE    0
 #> 25  75   c FALSE    0
 #> 26  57   a FALSE    0
 #> 27  58   a  TRUE    0
 #> 28  46   b  TRUE    0
-#> 29  65   a FALSE    0
+#> 29  71   a FALSE    0
 #> 30  55   b  TRUE    0
 imputed_data(out, imputation = "long")
 #>    .imp .id age grp  flag dead
@@ -289,62 +289,62 @@ imputed_data(out, imputation = "long")
 #> 2     1   2  55   b FALSE    0
 #> 3     1   3  63   b FALSE    1
 #> 4     1   4  65   b  TRUE    0
-#> 5     1   5  63   b FALSE    0
-#> 6     1   6  59   a  TRUE    1
+#> 5     1   5  63   b  TRUE    0
+#> 6     1   6  59   b  TRUE    1
 #> 7     1   7  72   c FALSE    1
 #> 8     1   8  59   b FALSE    1
 #> 9     1   9  76   a  TRUE    0
 #> 10    1  10  59   b FALSE    0
-#> 11    1  11  70   a  TRUE    1
+#> 11    1  11  70   c  TRUE    1
 #> 12    1  12  78   b FALSE    0
 #> 13    1  13  49   b  TRUE    0
-#> 14    1  14  58   b FALSE    1
-#> 15    1  15  63   a  TRUE    0
+#> 14    1  14  59   b FALSE    1
+#> 15    1  15  46   b  TRUE    0
 #> 16    1  16  65   a FALSE    0
-#> 17    1  17  78   a FALSE    0
+#> 17    1  17  71   a FALSE    0
 #> 18    1  18  39   c  TRUE    1
 #> 19    1  19  40   a  TRUE    1
 #> 20    1  20  71   b  TRUE    0
 #> 21    1  21  58   a FALSE    1
 #> 22    1  22  46   a  TRUE    1
 #> 23    1  23  59   a FALSE    1
-#> 24    1  24  70   b FALSE    0
+#> 24    1  24  70   c FALSE    0
 #> 25    1  25  75   c FALSE    0
 #> 26    1  26  57   a FALSE    0
 #> 27    1  27  58   a  TRUE    0
 #> 28    1  28  46   b  TRUE    0
-#> 29    1  29  65   a FALSE    0
+#> 29    1  29  71   a FALSE    0
 #> 30    1  30  55   b  TRUE    0
 #> 31    2   1  71   a FALSE    0
 #> 32    2   2  55   b FALSE    0
 #> 33    2   3  63   b FALSE    1
 #> 34    2   4  65   b  TRUE    0
-#> 35    2   5  63   b  TRUE    0
+#> 35    2   5  63   b FALSE    0
 #> 36    2   6  59   a  TRUE    1
 #> 37    2   7  72   c FALSE    1
 #> 38    2   8  59   b FALSE    1
 #> 39    2   9  76   a  TRUE    0
 #> 40    2  10  59   b FALSE    0
-#> 41    2  11  70   a  TRUE    1
+#> 41    2  11  70   c  TRUE    1
 #> 42    2  12  78   b FALSE    0
 #> 43    2  13  49   b  TRUE    0
-#> 44    2  14  78   b FALSE    1
-#> 45    2  15  63   a  TRUE    0
-#> 46    2  16  65   a  TRUE    0
-#> 47    2  17  55   a  TRUE    0
+#> 44    2  14  40   b FALSE    1
+#> 45    2  15  40   c  TRUE    0
+#> 46    2  16  65   a FALSE    0
+#> 47    2  17  76   a FALSE    0
 #> 48    2  18  39   c  TRUE    1
 #> 49    2  19  40   a  TRUE    1
 #> 50    2  20  71   b  TRUE    0
 #> 51    2  21  58   a FALSE    1
 #> 52    2  22  46   a  TRUE    1
 #> 53    2  23  59   a FALSE    1
-#> 54    2  24  70   c FALSE    0
+#> 54    2  24  70   a FALSE    0
 #> 55    2  25  75   c FALSE    0
 #> 56    2  26  57   a FALSE    0
 #> 57    2  27  58   a  TRUE    0
 #> 58    2  28  46   b  TRUE    0
-#> 59    2  29  75   a FALSE    0
-#> 60    2  30  55   b FALSE    0
+#> 59    2  29  49   a FALSE    0
+#> 60    2  30  55   b  TRUE    0
 imputed_matrix(out)
 #>         age   grp  flag
 #>  [1,] FALSE FALSE FALSE
