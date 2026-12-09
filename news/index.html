@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">hvtiRimputation</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,6 +40,13 @@
       <small>Source: <a href="https://github.com/ehrlinger/hvtiRimputation/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.6" id="hvtirimputation-016">hvtiRimputation 0.1.6<a class="anchor" aria-label="anchor" href="#hvtirimputation-016"></a></h2>
+<ul><li>
+<strong><code><a href="../reference/impute_multiple.html">impute_multiple()</a></code> keeps mice’s convergence chain</strong>, and the new <code><a href="../reference/imputation_chain.html">imputation_chain()</a></code> returns it as a data frame of the mean and standard deviation of each imputed variable by iteration and imputation, for the trace plots that show whether <code>maxit</code> was enough.</li>
+<li>
+<strong>A method that draws continuous values for a logical column is refused again under mice 3.20.0.</strong> That release’s <code>complete()</code> coerces a logical column back to logical itself, so a <code>"norm"</code> draw of 0.09 arrived as <code>TRUE</code> and passed the 0/1 check. The check now reads mice’s raw draws.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.5" id="hvtirimputation-015">hvtiRimputation 0.1.5<a class="anchor" aria-label="anchor" href="#hvtirimputation-015"></a></h2>
 <ul><li><p><strong>The <code>predictors</code> deprecation announced in 0.1.4 takes effect.</strong> 0.1.4 made <code>predictors</code> a required argument of <code><a href="../reference/impute_multiple.html">impute_multiple()</a></code> and said a call without it would warn for one release and then be an error. This is that release: such a call now fails with an error of class <code>hvtiRimputation_invalid_input</code>, where 0.1.4 ran it outcome-free with a once-per-session warning. To keep the outcome-free behaviour, pass <code>predictors = character(0)</code>; for an association analysis, pass the outcome instead. The warning class <code>hvtiRimputation_deprecated</code> is gone with the warning.</p></li>

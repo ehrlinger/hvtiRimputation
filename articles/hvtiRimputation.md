@@ -82,7 +82,7 @@ out
 #>   method:  mean (m = 1)
 #>   rows:    8
 #>   imputed: 3 variable(s), 5 row(s) touched
-#>   produced by hvtiRimputation 0.1.5
+#>   produced by hvtiRimputation 0.1.6
 ```
 
 `vars` has no default. `PROC STANDARD` with no `VAR` statement processes
@@ -247,7 +247,7 @@ prov[c("method", "m", "vars", "cc_vars", "fill_values", "version")]
 #> 66.83333 28.13333 52.85714 
 #> 
 #> $version
-#> [1] "0.1.5"
+#> [1] "0.1.6"
 ```
 
 ## What it refuses
@@ -307,7 +307,7 @@ mi
 #>   rows:    7
 #>   imputed: 3 variable(s), 4 row(s) touched
 #>   informed by: outcome
-#>   produced by hvtiRimputation 0.1.5
+#>   produced by hvtiRimputation 0.1.6
 ```
 
 ### Why the outcome goes in `predictors`
