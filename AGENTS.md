@@ -152,12 +152,17 @@ choice. The principle underneath is not negotiable: a value that means
 contract. The stage constructor is not, and guessing at its interface is how
 the first draft of that design silently resurrected excluded patients.
 
-**A file this package copies into a study for the analyst to edit carries a
-stamp:** the package, its version and the sha256 of the text copied, as
-`hvtiRtemplates`' jobs do (`<!-- hvtiRtemplates: <template> <version>
-sha256:<hash> -->`). Keep every text the package has shipped, so an upgrade can
-find the base an analyst started from. Code called at render time needs no
-stamp: `renv.lock` and the run record keep the installed commit.
+**R9. A file this package copies into a study for the analyst to edit carries a
+stamp:** a comment, in the file's own syntax, naming this package, its version
+and the sha256 of the text copied, as hvtiRtemplates' jobs carry
+`<!-- hvtiRtemplates: <template> <version> sha256:<hash> -->` (in an R file,
+`# hvtiRimputation: <file> <version> sha256:<hash>`). Keep every text the
+package has shipped, as hvtiRtemplates' `inst/extdata/template-history.rds` does
+(rebuilt by `dev/template-history/build.R` at every bump), so an upgrade can
+find the base the analyst started from. Output the package generates, rather
+than text it copies, needs none. Code called at render time needs no stamp:
+`renv.lock` keeps the installed commit (or the CRAN version), and the run record
+keeps the package versions and the lockfile's hash.
 
 ## Gotchas
 
